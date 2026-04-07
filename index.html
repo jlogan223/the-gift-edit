@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Gift Edit — Pinterest Gifting Curator</title>
+<meta name="description" content="The Gift Edit curates inspired gifting ideas on Pinterest for every occasion — from birthdays to experiences, hampers to personalised pieces."/>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--plum:#2d1b36;--rose:#c4556a;--blush:#f5e8ec;--cream:#fdf9f6;--text:#1e1216;--mid:#6b4f58;--pale:#eddde4}
+body{background:var(--cream);color:var(--text);font-family:'Mulish',sans-serif;font-size:16px;line-height:1.6}
+
+/* HEADER */
+header{background:var(--plum);padding:22px 56px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Libre Baskerville',serif;font-size:19px;color:#fff;font-weight:400;letter-spacing:0.3px}
+.logo em{font-style:italic;color:var(--rose)}
+.header-nav{display:flex;align-items:center;gap:28px}
+.header-nav a{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.45);text-decoration:none}
+.header-nav a:hover{color:rgba(255,255,255,0.8)}
+.header-badge{background:var(--rose);color:#fff;padding:6px 16px;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+
+/* HERO */
+.hero{
+  background:var(--plum);
+  padding:80px 56px 0;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 70% 50%,rgba(196,85,106,0.15) 0%,transparent 60%);
+}
+.hero-inner{
+  max-width:1040px;margin:0 auto;
+  display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:end;
+  position:relative;z-index:1;
+}
+.hero-left{padding-bottom:80px}
+.hero-eyebrow{
+  display:inline-block;background:rgba(196,85,106,0.2);
+  border:1px solid rgba(196,85,106,0.35);color:var(--rose);
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600;
+  padding:6px 14px;margin-bottom:24px;
+}
+.hero-h1{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(40px,5vw,64px);line-height:1.1;
+  color:#fff;font-weight:700;margin-bottom:20px;
+}
+.hero-h1 em{font-style:italic;color:var(--rose);font-weight:400}
+.hero-p{font-size:17px;color:rgba(255,255,255,0.55);line-height:1.75;font-weight:300;max-width:480px;margin-bottom:32px}
+.hero-stat-row{display:flex;gap:0;border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;flex-wrap:wrap}
+.hsr{padding:0 28px 0 0;border-right:1px solid rgba(255,255,255,0.08);margin-right:28px}
+.hsr:last-child{border-right:none}
+.hsr-val{font-family:'Libre Baskerville',serif;font-size:26px;color:#fff;line-height:1}
+.hsr-lbl{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-top:4px}
+.hero-right{align-self:stretch;padding-bottom:0;display:flex;flex-direction:column;justify-content:flex-end}
+.occasion-stack{display:flex;flex-direction:column;gap:0}
+.occ{
+  background:rgba(255,255,255,0.05);border-left:3px solid transparent;
+  padding:16px 20px;font-size:14px;color:rgba(255,255,255,0.5);
+  display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.occ:hover,.occ.active{background:rgba(196,85,106,0.12);border-left-color:var(--rose);color:#fff}
+.occ-icon{font-size:16px;flex-shrink:0}
+
+/* OCCASIONS */
+.occasions{padding:72px 56px;background:var(--cream)}
+.occasions-inner{max-width:1040px;margin:0 auto}
+.oc-tag{display:inline-block;background:var(--blush);color:var(--rose);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;padding:5px 12px;margin-bottom:14px}
+.oc-h2{font-family:'Libre Baskerville',serif;font-size:clamp(28px,3.5vw,44px);font-weight:700;color:var(--text);margin-bottom:12px}
+.oc-p{font-size:15px;color:var(--mid);line-height:1.8;font-weight:300;max-width:560px;margin-bottom:44px}
+.occ-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.occ-card{background:#fff;border:1px solid var(--pale);padding:24px 20px;text-align:center;position:relative}
+.occ-card-icon{font-size:28px;margin-bottom:10px}
+.occ-card-title{font-family:'Libre Baskerville',serif;font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px}
+.occ-card-text{font-size:12px;color:var(--mid);line-height:1.6;font-weight:300}
+
+/* ABOUT */
+.about{padding:72px 56px;background:var(--blush)}
+.about-inner{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.about-h2{font-family:'Libre Baskerville',serif;font-size:36px;font-weight:700;color:var(--text);margin-bottom:16px}
+.about-p{font-size:15px;color:var(--mid);line-height:1.8;font-weight:300;margin-bottom:14px}
+.about-table{background:#fff;border:1px solid var(--pale);padding:32px}
+.at-head{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;color:var(--rose);margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--pale)}
+.at-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--pale);font-size:13px;gap:12px}
+.at-row:last-child{border-bottom:none}
+.at-k{color:var(--mid);font-weight:300}
+.at-v{color:var(--text);font-weight:600;text-align:right}
+
+/* DISCLOSURE */
+.disclosure{background:var(--pale);padding:40px 56px}
+.disclosure-inner{max-width:1040px;margin:0 auto}
+.disclosure h3{font-family:'Libre Baskerville',serif;font-size:17px;font-weight:700;color:var(--text);margin-bottom:10px}
+.disclosure p{font-size:13px;color:var(--mid);line-height:1.7;font-weight:300;max-width:720px}
+
+/* FOOTER */
+footer{background:var(--plum);padding:24px 56px}
+.footer-inner{max-width:1040px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+footer p{font-size:12px;color:rgba(255,255,255,0.25)}
+footer a{color:rgba(255,255,255,0.25);text-decoration:none}
+
+@media(max-width:740px){
+  header,section,.occasions,.about,.disclosure,footer,.hero{padding-left:24px;padding-right:24px}
+  .hero-inner,.about-inner{grid-template-columns:1fr;gap:36px}
+  .footer-inner{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">The Gift <em>Edit</em></div>
+  <div class="header-nav">
+    <a href="#occasions">Occasions</a>
+    <a href="#about">About</a>
+    <span class="header-badge">Pinterest Publisher</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Pinterest Content Publisher</div>
+      <h1 class="hero-h1">The gift that says<br><em>exactly the right thing</em></h1>
+      <p class="hero-p">The Gift Edit is a Pinterest channel dedicated to inspired gifting for every occasion. From personalised keepsakes to luxury experience days, hampers to fine flowers — daily pins that help people give gifts worth receiving.</p>
+      <div class="hero-stat-row">
+        <div class="hsr"><div class="hsr-val">8</div><div class="hsr-lbl">Pins / day</div></div>
+        <div class="hsr"><div class="hsr-val">UK</div><div class="hsr-lbl">Audience</div></div>
+        <div class="hsr"><div class="hsr-val">Year-round</div><div class="hsr-lbl">Demand</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="occasion-stack">
+        <div class="occ active"><span class="occ-icon">🎂</span> Birthday Gifts</div>
+        <div class="occ"><span class="occ-icon">💝</span> Valentine's Day</div>
+        <div class="occ"><span class="occ-icon">💐</span> Mother's Day</div>
+        <div class="occ"><span class="occ-icon">🎄</span> Christmas Gifting</div>
+        <div class="occ"><span class="occ-icon">🥂</span> Anniversary & Occasions</div>
+        <div class="occ"><span class="occ-icon">🎈</span> Just Because</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="occasions" id="occasions">
+  <div class="occasions-inner">
+    <div class="oc-tag">Pinterest Boards</div>
+    <h2 class="oc-h2">Gift inspiration for every occasion</h2>
+    <p class="oc-p">Every pin links directly to a purchasable product through an approved AWIN affiliate partner. Content is curated for genuine giftability — things people actually want to receive, not just what's available.</p>
+    <div class="occ-grid">
+      <div class="occ-card"><div class="occ-card-icon">🎁</div><div class="occ-card-title">Birthday Gifts</div><div class="occ-card-text">The kind of birthday gift that tells someone you actually thought about it.</div></div>
+      <div class="occ-card"><div class="occ-card-icon">✍️</div><div class="occ-card-title">Personalised Gifts</div><div class="occ-card-text">Engraved, embroidered and printed pieces that go beyond the generic.</div></div>
+      <div class="occ-card"><div class="occ-card-icon">🌟</div><div class="occ-card-title">Experience Days</div><div class="occ-card-text">Spa days, hot air balloon rides and experiences worth looking forward to.</div></div>
+      <div class="occ-card"><div class="occ-card-icon">🍫</div><div class="occ-card-title">Hampers & Treats</div><div class="occ-card-text">Luxury food and drink hampers that arrive as a proper indulgence.</div></div>
+      <div class="occ-card"><div class="occ-card-icon">💐</div><div class="occ-card-title">Flowers & Bouquets</div><div class="occ-card-text">Beautifully crafted florals from the UK's most trusted online florists.</div></div>
+      <div class="occ-card"><div class="occ-card-icon">🎄</div><div class="occ-card-title">Seasonal Gifting</div><div class="occ-card-text">Christmas, Valentine's, Mother's Day — the best gifts for every seasonal moment.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="about" id="about">
+  <div class="about-inner">
+    <div>
+      <h2 class="about-h2">About this channel</h2>
+      <p class="about-p">The Gift Edit is a Pinterest Business account publishing daily gifting content to a UK audience. Pinterest is one of the most powerful discovery channels for gifts — users actively save gift ideas to share with others or return to at key gifting moments throughout the year.</p>
+      <p class="about-p">The channel curates across all occasion types and price points, from affordable personalised gifts to luxury experience days. Every pin links directly to a product or experience through approved AWIN affiliate merchant programmes.</p>
+      <p class="about-p">The channel posts eight times a day and scales content significantly around key gifting seasons — Christmas, Valentine's Day and Mother's Day. Operated by a UK Ltd company. All content carries full #ad disclosure.</p>
+    </div>
+    <div class="about-table">
+      <div class="at-head">Publisher Details</div>
+      <div class="at-row"><span class="at-k">Channel</span><span class="at-v">The Gift Edit</span></div>
+      <div class="at-row"><span class="at-k">Platform</span><span class="at-v">Pinterest Business</span></div>
+      <div class="at-row"><span class="at-k">Affiliate network</span><span class="at-v">AWIN</span></div>
+      <div class="at-row"><span class="at-k">Daily output</span><span class="at-v">8 product pins</span></div>
+      <div class="at-row"><span class="at-k">Audience</span><span class="at-v">UK gifting market</span></div>
+      <div class="at-row"><span class="at-k">Content</span><span class="at-v">All occasions, year-round</span></div>
+      <div class="at-row"><span class="at-k">Peak periods</span><span class="at-v">Christmas, Valentine's, Mother's Day</span></div>
+      <div class="at-row"><span class="at-k">Disclosure</span><span class="at-v">#ad on all posts</span></div>
+      <div class="at-row"><span class="at-k">Operated by</span><span class="at-v">UK Ltd Company</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="disclosure">
+  <div class="disclosure-inner">
+    <h3>Affiliate Disclosure</h3>
+    <p>The Gift Edit participates in affiliate marketing programmes through the AWIN affiliate network. We earn a small commission when readers purchase products through links featured in our Pinterest content, at no additional cost to them. All posts are clearly marked with #ad and #affiliate. We only feature products from approved AWIN merchant partners.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <p>© 2026 The Gift Edit — UK Ltd Company · AWIN Affiliate Publisher</p>
+    <p><a href="https://jlogan223.github.io/affiliatestudio-app/privacy.html">Privacy Policy</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
